@@ -64,10 +64,11 @@ CAPABILITY = Capability(
     },
     verified=True,
     caveats=(
-        "Q range is not documented. Values observed intact in the UI: 0.53 to "
-        "1.95. Extremes below ~0.4 or above ~5 have not been confirmed and may "
-        "be silently clamped; if the UI shows a different Q than the file, refit "
-        "within the real range.",
+        "Q range is not documented. Q 1.86 has been read back directly from the "
+        "UI, and a preset spanning Q 0.38 to 6.00 rendered a curve consistent "
+        "with no clamping -- but the extremes have not been read back "
+        "individually. If the UI shows a different Q than the file, refit within "
+        "the real range.",
         "No preamp control. Presets must be self-limiting (composite peak <= 0 dBFS).",
     ),
     notes=(
