@@ -145,7 +145,8 @@ class ElgatoEQ(Host):
                     band["Quality"],
                 )
             )
-        meta = {"position": int(name_match.group(2) or 1)} if name_match and name_match.group(2) else {}
+        # Position may be written as "2" or "2.0" depending on who wrote the file.
+        meta = {"position": int(float(name_match.group(2)))} if name_match and name_match.group(2) else {}
         return Preset(name=name, filters=filters, meta=meta)
 
     def filename(self, preset: Preset) -> str:
