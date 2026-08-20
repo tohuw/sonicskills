@@ -149,6 +149,19 @@ class ElgatoEQ(Host):
         meta = {"position": int(float(name_match.group(2)))} if name_match and name_match.group(2) else {}
         return Preset(name=name, filters=filters, meta=meta)
 
+    def quantize(self, filters):
+        """Match what dumps() writes: fc to 0.1 Hz, Q to 0.01, gain via the
+        6-decimal linear ratio it is stored as."""
+        out = []
+        for f in filters:
+            gain = f.gain_db
+            if f.kind in GAINED:
+                gain = _gain_to_db(round(_gain_to_linear(gain), 6))
+            else:
+                gain = 0.0
+            out.append(Filter(f.kind, round(f.fc, 1), gain, round(f.q, 2)))
+        return out
+
     def filename(self, preset: Preset) -> str:
         safe = re.sub(r"[^A-Za-z0-9._+-]+", "_", preset.name).strip("_")
         return f"{safe}.xml"

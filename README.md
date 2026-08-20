@@ -24,7 +24,9 @@ Ask for what you want -- "build me an EQ preset for my HD 660S in Equalizer APO"
 "I want a bit more sub-bass without it clipping", "add support for SoundSource".
 The skill loads itself.
 
-The tooling is also a plain CLI with no dependencies beyond Python 3.9+:
+The tooling is also a plain CLI with no dependencies beyond Python itself
+(developed and tested on 3.14; nothing newer than 3.9 syntax is used, but older
+versions are untested):
 
 ```bash
 cd skills/eq-factory/scripts
@@ -47,7 +49,9 @@ LCD-X correction fits into Elgato's 8 bands at 0.26 dB RMS -- reported, not
 assumed.
 
 **Cannot clip.** Corrections want bass boost, so their composite response peaks
-above 0 dBFS and will hard-clip the output on loud masters. Hosts with a preamp
+above 0 dBFS and will hard-clip the output on loud masters. The check runs on the
+filters as the file stores them, rounded, so the guarantee covers the artifact
+rather than the model that produced it. Hosts with a preamp
 get one set. Hosts without one get the required attenuation folded into the
 filters themselves, using the fact that a low shelf at `+G` and a high shelf at
 `-G` are the same curve offset by a constant. Every preset reports its composite
@@ -84,11 +88,12 @@ it right.
 ## Tests
 
 ```bash
-python tests/test_eqkit.py
+python tests/run_all.py
 ```
 
-No network, no dependencies. 42 checks covering the shelf identity, both preset
-formats, fitting, headroom folding, and end-to-end builds.
+No network, no dependencies. 106 checks across three suites: the library
+(`test_eqkit.py`), the measurement-database client with the network stubbed
+(`test_sources.py`), and the CLI including its exit codes (`test_cli.py`).
 
 ## License
 

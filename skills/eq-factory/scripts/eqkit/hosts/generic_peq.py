@@ -12,6 +12,7 @@ interchange type: parse here, fit for whatever the real target host is.
 
 from __future__ import annotations
 
+import math
 import re
 
 from ..biquad import (
@@ -93,6 +94,17 @@ class GenericPEQ(Host):
                 Filter(kind, float(fc), float(gain) if gain else 0.0, float(q) if q else 0.7071)
             )
         return Preset(name="Untitled", filters=filters, preamp_db=preamp)
+
+    def quantize(self, filters):
+        """Match what dumps() writes: fc to 1 Hz, gain to 0.1 dB, Q to 0.01."""
+        return [
+            Filter(f.kind, float(round(f.fc)), round(f.gain_db, 1), round(f.q, 2))
+            for f in filters
+        ]
+
+    def quantize_preamp(self, preamp_db: float) -> float:
+        # dumps() writes one decimal; floor so rounding never hands back headroom.
+        return math.floor(preamp_db * 10.0) / 10.0
 
     def filename(self, preset: Preset) -> str:
         safe = re.sub(r"[^A-Za-z0-9._+-]+", "_", preset.name).strip("_")

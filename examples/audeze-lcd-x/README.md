@@ -22,7 +22,7 @@ without rerunning it.
 
 | Preset | Bands | Composite peak | Fit error (max / RMS) |
 |---|---|---|---|
-| `LCD-X_2021.xml` | 8 | -0.00 dBFS | 0.58 / 0.26 dB |
+| `LCD-X_2021.xml` | 8 | -0.02 dBFS | 0.60 / 0.27 dB |
 | `LCD-X_2021_sub+3.xml` | 8 | -1.14 dBFS | 0.65 / 0.32 dB |
 | `LCD-X_2021_warmth+2.xml` | 8 | -0.88 dBFS | 0.65 / 0.35 dB |
 
@@ -30,6 +30,9 @@ Composite peak at or below 0 dBFS means the preset cannot clip the output, which
 matters because the underlying correction wants a 6 dB bass shelf and the Elgato
 EQ has no preamp control. Fit error is against the full 10-filter published
 correction, measured across 800 log-spaced points.
+
+These are measured on the filters *as stored in the file*, rounded to the
+precision the format holds -- not on the unrounded model that produced them.
 
 ## Why the bass shelf reads as a treble cut
 

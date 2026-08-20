@@ -1,24 +1,21 @@
 [OK] LCD-X 2021 -> Elgato EQ
-  bands 8, composite peak -0.00 dBFS
-  fit vs reference: max 0.58 dB, rms 0.26 dB
-  warning: Gain encoding (linear, not dB) is INFERRED from file contents, not documented. Confirm once per machine by loading a generated preset and checking that the plugin displays the dB values the build report lists.
-  warning: Gain and Q ranges are not documented; values outside them may be silently clamped by the plugin. If the UI shows a different Q than the file, refit within the real range.
+  bands 8, composite peak -0.02 dBFS
+  fit vs reference: max 0.60 dB, rms 0.27 dB
+  warning: Q range is not documented. Read back intact from the UI: 0.38, 1.86 and 6.00, so the usable span is at least that wide. The declared bounds below are wider than what has been confirmed -- values outside 0.38-6.00 may still be clamped. Corrections needing very wide bells (Q ~0.2) are the realistic case; check those against the UI.
   warning: No preamp control. Presets must be self-limiting (composite peak <= 0 dBFS).
   -> examples/audeze-lcd-x\LCD-X_2021.xml
 
 [OK] LCD-X 2021 sub+3 -> Elgato EQ
   bands 8, composite peak -1.14 dBFS
   fit vs reference: max 0.65 dB, rms 0.32 dB
-  warning: Gain encoding (linear, not dB) is INFERRED from file contents, not documented. Confirm once per machine by loading a generated preset and checking that the plugin displays the dB values the build report lists.
-  warning: Gain and Q ranges are not documented; values outside them may be silently clamped by the plugin. If the UI shows a different Q than the file, refit within the real range.
+  warning: Q range is not documented. Read back intact from the UI: 0.38, 1.86 and 6.00, so the usable span is at least that wide. The declared bounds below are wider than what has been confirmed -- values outside 0.38-6.00 may still be clamped. Corrections needing very wide bells (Q ~0.2) are the realistic case; check those against the UI.
   warning: No preamp control. Presets must be self-limiting (composite peak <= 0 dBFS).
   -> examples/audeze-lcd-x\LCD-X_2021_sub+3.xml
 
 [OK] LCD-X 2021 warmth+2 -> Elgato EQ
   bands 8, composite peak -0.88 dBFS
   fit vs reference: max 0.65 dB, rms 0.35 dB
-  warning: Gain encoding (linear, not dB) is INFERRED from file contents, not documented. Confirm once per machine by loading a generated preset and checking that the plugin displays the dB values the build report lists.
-  warning: Gain and Q ranges are not documented; values outside them may be silently clamped by the plugin. If the UI shows a different Q than the file, refit within the real range.
+  warning: Q range is not documented. Read back intact from the UI: 0.38, 1.86 and 6.00, so the usable span is at least that wide. The declared bounds below are wider than what has been confirmed -- values outside 0.38-6.00 may still be clamped. Corrections needing very wide bells (Q ~0.2) are the realistic case; check those against the UI.
   warning: No preamp control. Presets must be self-limiting (composite peak <= 0 dBFS).
   -> examples/audeze-lcd-x\LCD-X_2021_warmth+2.xml
 

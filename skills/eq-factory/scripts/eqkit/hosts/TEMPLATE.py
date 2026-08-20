@@ -17,6 +17,11 @@ Verification checklist (see references/hosts.md for the full procedure):
   5. Emit a generated preset, load it in the host, and confirm the UI displays
      the dB values your build report predicted. This is the step that catches an
      encoding mistake, and nothing else does.
+  6. If dumps() rounds anything -- and almost every format does -- override
+     quantize(), and quantize_preamp() if the format stores a preamp, to match
+     that rounding exactly. The factory quantizes before it verifies, so an
+     unimplemented quantize() means the headroom guarantee gets checked against
+     numbers the file does not actually contain.
 """
 
 from __future__ import annotations
@@ -50,6 +55,11 @@ class MyHost(Host):
         raise NotImplementedError
 
     def loads(self, text: str) -> Preset:
+        raise NotImplementedError
+
+    def quantize(self, filters):
+        # Round to exactly what dumps() writes. The base class identity is only
+        # correct for a format that stores full precision, which is rare.
         raise NotImplementedError
 
     def filename(self, preset: Preset) -> str:

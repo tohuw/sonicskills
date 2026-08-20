@@ -60,7 +60,12 @@ def mirror_shelf(f: Filter) -> Filter:
     raise ValueError(f"mirror_shelf needs a shelf, got {f.kind}")
 
 
-def fold_preamp(filters, freqs: list[float] | None = None, max_deepen_db: float = 12.0):
+def fold_preamp(
+    filters,
+    freqs: list[float] | None = None,
+    max_deepen_db: float = 12.0,
+    ceiling_db: float = 0.0,
+):
     """Bake the required preamp into the filter set, without a preamp control.
 
     Two stages, in this order because the first is free and the second is not:
@@ -74,13 +79,17 @@ def fold_preamp(filters, freqs: list[float] | None = None, max_deepen_db: float 
        either side of the corner by however much it had to deepen, typically a
        fraction of a dB.
 
-    Returns (filters, residual_db). residual_db of 0.0 means the set is fully
-    self-limiting; anything above that is attenuation the host still owes and
-    the caller has to deal with.
+    `ceiling_db` aims below 0 dBFS on purpose. Callers that quantize afterwards
+    need a little slack, because rounding filter parameters to what a preset file
+    stores can nudge the composite back up by a fraction of a dB.
+
+    Returns (filters, residual_db). residual_db is measured against 0 dBFS, not
+    against the ceiling: 0.0 means the set is fully self-limiting, anything above
+    that is attenuation the host still owes and the caller has to deal with.
     """
     freqs = freqs or log_grid()
     out = list(filters)
-    if peak_db(out, freqs) <= 0:
+    if peak_db(out, freqs) <= ceiling_db:
         return out, 0.0
 
     shelves = sorted(
@@ -88,19 +97,19 @@ def fold_preamp(filters, freqs: list[float] | None = None, max_deepen_db: float 
         key=lambda i: -out[i].gain_db,
     )
     for i in shelves:
-        if peak_db(out, freqs) <= 0:
+        if peak_db(out, freqs) <= ceiling_db:
             break
         out[i] = mirror_shelf(out[i])
 
     for _ in range(24):
         peak = peak_db(out, freqs)
-        if peak <= 1e-9:
+        if peak <= ceiling_db + 1e-9:
             break
         best = None
         for i, f in enumerate(out):
             if f.kind != HIGHSHELF or f.gain_db >= 0:
                 continue
-            deepened = f.gain_db - peak - _EPS_DB
+            deepened = f.gain_db - (peak - ceiling_db) - _EPS_DB
             if abs(deepened - f.gain_db) > max_deepen_db:
                 continue
             trial = list(out)

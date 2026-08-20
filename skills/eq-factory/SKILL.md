@@ -42,6 +42,11 @@ composite response peaks above 0 dBFS. On a host with a preamp, set it. On a
 host without one, fold it in with the mirror-shelf identity (`headroom.fold_preamp`).
 Report the resulting composite peak every time.
 
+Quantize before verifying, never after. Preset files store rounded numbers, and
+a guarantee checked against unrounded filters is a guarantee about something
+other than the file. `Host.quantize` exists for this; `matrix._prepare` applies
+it ahead of the headroom check.
+
 **5. Overlays must be cut-only.** A base preset that peaks at 0 dBFS leaves no
 room above it. Anything stacked on top must be all cuts. `matrix.overlay_preset`
 refuses boost-shaped bells, because "lift one band" has no single-band cut-only
@@ -119,7 +124,9 @@ checked against the build report.
 ## Tests
 
 ```bash
-python ${CLAUDE_PLUGIN_ROOT}/tests/test_eqkit.py
+python ${CLAUDE_PLUGIN_ROOT}/tests/run_all.py
 ```
 
-No network, no dependencies. Run it after touching anything in `eqkit/`.
+No network, no dependencies. Three suites: the library, the measurement-database
+client (network stubbed), and the CLI. Run it after touching anything in
+`eqkit/` or `eqfactory.py`.

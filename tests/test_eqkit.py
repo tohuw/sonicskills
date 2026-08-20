@@ -11,8 +11,11 @@ import math
 import os
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "skills", "eq-factory", "scripts"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from harness import add_scripts_to_path, check, section  # noqa: E402
+
+add_scripts_to_path()
 
 from eqkit import fit, headroom, hosts, intents, matrix, verify  # noqa: E402
 from eqkit.biquad import (  # noqa: E402
@@ -47,22 +50,13 @@ LCD_X_2021 = {
     ],
 }
 
-PASSED = []
-FAILED = []
-
-
-def check(name, condition, detail=""):
-    (PASSED if condition else FAILED).append(name)
-    print(f"  {'ok  ' if condition else 'FAIL'} {name}{'  ' + detail if detail else ''}")
-
-
 def test_shelf_identity():
     """lowshelf(fc,+G) - G == highshelf(fc,-G), exactly.
 
     The whole no-preamp strategy rests on this, so it gets swept rather than
     spot-checked.
     """
-    print("shelf mirror identity")
+    section("shelf mirror identity")
     grid = log_grid(5, 24000, 600)
     worst = 0.0
     for gain in (1.0, 3.0, 6.0, 6.6, 9.0, 12.0):
@@ -75,7 +69,7 @@ def test_shelf_identity():
 
 
 def test_magnitude_sanity():
-    print("biquad magnitudes")
+    section("biquad magnitudes")
     grid = log_grid()
     peak = Filter(PEAK, 1000.0, 6.0, 1.0)
     at_fc = magnitude_db([peak], [1000.0])[0]
@@ -96,7 +90,7 @@ def test_magnitude_sanity():
 
 
 def test_headroom():
-    print("headroom")
+    section("headroom")
     base = LCD_X_2021["filters"]
     peak = headroom.peak_db(base)
     check("published preamp matches computed peak", abs(peak - 6.6) < 0.15,
@@ -119,7 +113,7 @@ def test_headroom():
 
 
 def test_elgato_roundtrip():
-    print("elgato-eq format")
+    section("elgato-eq format")
     host = hosts.get("elgato-eq")
     original = Preset(
         name="Round Trip",
@@ -144,7 +138,7 @@ def test_elgato_roundtrip():
 
 
 def test_generic_peq_roundtrip():
-    print("generic-peq format")
+    section("generic-peq format")
     host = hosts.get("generic-peq")
     preset = Preset(name="x", filters=LCD_X_2021["filters"][:4], preamp_db=-6.6)
     restored = host.loads(host.dumps(preset))
@@ -154,7 +148,7 @@ def test_generic_peq_roundtrip():
 
 
 def test_fit():
-    print("fitting")
+    section("fitting")
     grid = log_grid()
     reference = LCD_X_2021["filters"]
     pruned = fit.prune(reference, 8, grid)
@@ -165,7 +159,7 @@ def test_fit():
 
 
 def test_build_elgato():
-    print("end-to-end build for elgato-eq")
+    section("end-to-end build for elgato-eq")
     host = hosts.get("elgato-eq")
     grid = log_grid()
 
@@ -202,8 +196,51 @@ def test_build_elgato():
           f"max deviation {deviation:.2f} dB, level differs by {offset:+.2f} dB")
 
 
+def test_quantization_is_what_gets_verified():
+    """Regression: a preset was certified at 0 dBFS, then written rounded.
+
+    dumps() stores fc to 0.1 Hz and Q to 0.01. Verifying the unrounded filters
+    and writing the rounded ones meant the "cannot clip" guarantee applied to
+    something other than the bytes on disk, and the rounded composite could land
+    fractionally above 0 dBFS.
+    """
+    section("quantization")
+    grid = log_grid()
+
+    for host_id in ("elgato-eq", "generic-peq"):
+        host = hosts.get(host_id)
+        once = host.quantize(LCD_X_2021["filters"])
+        twice = host.quantize(once)
+        check(f"{host_id}: quantize is idempotent", once == twice)
+
+        preset, report = matrix.correction_preset(LCD_X_2021, host, "Q", grid)
+        check(f"{host_id}: built filters are already quantized",
+              host.quantize(preset.filters) == list(preset.filters))
+
+        restored = host.loads(host.dumps(preset))
+        check(f"{host_id}: written file round-trips unchanged",
+              list(restored.filters) == list(preset.filters))
+
+        restored.preamp_db = preset.preamp_db
+        on_disk = verify.verify(restored, host.capability)
+        check(f"{host_id}: the file on disk verifies, not just the model", on_disk.ok,
+              f"peak {on_disk.peak_db:+.4f} dBFS")
+        check(f"{host_id}: peak identical before and after writing",
+              abs(on_disk.peak_db - report.peak_db) < 1e-9,
+              f"{report.peak_db:+.6f} -> {on_disk.peak_db:+.6f} dBFS")
+
+
+def test_preamp_rounding_never_gives_headroom_back():
+    section("preamp quantization")
+    host = hosts.get("generic-peq")
+    for value in (-6.64, -6.66, -6.60, -0.01):
+        rounded = host.quantize_preamp(value)
+        check(f"preamp {value} rounds toward more attenuation ({rounded})",
+              rounded <= value + 1e-9)
+
+
 def test_overlay_rejects_bell_boost():
-    print("overlay guard rails")
+    section("overlay guard rails")
     host = hosts.get("elgato-eq")
     try:
         matrix.overlay_preset(intents.resolve(["presence+3"])["presence+3"], host, "bad")
@@ -214,7 +251,7 @@ def test_overlay_rejects_bell_boost():
 
 
 def test_tax_table():
-    print("overlay vs hotswap tax")
+    section("overlay vs hotswap tax")
     rows = headroom.tax_table(
         LCD_X_2021["filters"], intents.resolve(["sub+3", "air+3", "presence+3"])
     )
@@ -230,7 +267,7 @@ def test_tax_table():
 
 
 def test_verify_catches_problems():
-    print("verifier")
+    section("verifier")
     host = hosts.get("elgato-eq")
     clipping = Preset(name="clips", filters=[Filter(LOWSHELF, 105.0, 6.0, 0.7)])
     report = verify.verify(clipping, host.capability)
@@ -245,7 +282,7 @@ def test_verify_catches_problems():
     check("out-of-range Q fails", not report.ok)
 
 
-def main() -> int:
+def run():
     for test in (
         test_shelf_identity,
         test_magnitude_sanity,
@@ -254,6 +291,8 @@ def main() -> int:
         test_generic_peq_roundtrip,
         test_fit,
         test_build_elgato,
+        test_quantization_is_what_gets_verified,
+        test_preamp_rounding_never_gives_headroom_back,
         test_overlay_rejects_bell_boost,
         test_tax_table,
         test_verify_catches_problems,
@@ -261,11 +300,9 @@ def main() -> int:
         test()
         print()
 
-    print(f"{len(PASSED)} passed, {len(FAILED)} failed")
-    for name in FAILED:
-        print(f"  FAILED: {name}")
-    return 1 if FAILED else 0
-
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import harness
+
+    run()
+    raise SystemExit(harness.summary())

@@ -5,7 +5,7 @@
   <Parameters>
     <PARAM id="Band 1 Filter Bypass" value="0.0"/>
     <PARAM id="Band 1 Filter Frequency" value="105.0"/>
-    <PARAM id="Band 1 Filter Gain" value="0.480435"/>
+    <PARAM id="Band 1 Filter Gain" value="0.479037"/>
     <PARAM id="Band 1 Filter Quality" value="0.65"/>
     <PARAM id="Band 1 Filter Type" value="3.0"/>
     <PARAM id="Band 1 Filter Visible" value="1.0"/>

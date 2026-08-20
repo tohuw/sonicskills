@@ -61,6 +61,25 @@ class Host:
     def filename(self, preset: Preset) -> str:
         raise NotImplementedError
 
+    # -- storage precision -------------------------------------------------
+    # A preset file stores rounded numbers. Verifying the unrounded filters and
+    # then writing rounded ones means the guarantee was checked against
+    # something other than the artifact -- and "cannot clip" is exactly the
+    # guarantee that must hold for the bytes on disk. Quantize first, verify
+    # second. Override both in any host whose format rounds.
+
+    def quantize(self, filters) -> list[Filter]:
+        """Round filters to what this format can actually store."""
+        return list(filters)
+
+    def quantize_preamp(self, preamp_db: float) -> float:
+        """Round a preamp value, always toward MORE attenuation.
+
+        Rounding the other way silently gives back headroom the preset was
+        relying on.
+        """
+        return preamp_db
+
     # -- convenience -------------------------------------------------------
     def write(self, preset: Preset, directory) -> str:
         import os

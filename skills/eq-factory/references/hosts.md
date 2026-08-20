@@ -19,6 +19,12 @@ whether a preamp exists at all.
 | `verified` | Whether a real preset has round-tripped and been checked in the application. |
 | `caveats` | Surfaced in every verification report. Anything inferred rather than documented belongs here. |
 
+A host must also implement `quantize` (and `quantize_preamp` if it has a preamp)
+whenever its format rounds. Preset files store limited precision, and the factory
+quantizes *before* verifying so that "cannot clip" is a statement about the bytes
+on disk rather than about the model that produced them. A host that skips this
+can emit a file that fails its own verification when read back.
+
 ## Shipped hosts
 
 **`generic-peq`** -- the plain-text format used by AutoEq, Equalizer APO, Peace,

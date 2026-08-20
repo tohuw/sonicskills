@@ -31,21 +31,35 @@ from .hosts.base import Preset
 from .verify import verify
 
 
+# Aim this far below 0 dBFS before quantizing, so rounding to the file's stored
+# precision cannot push the composite back over. Inaudible; buys certainty.
+_QUANTIZE_MARGIN_DB = -0.02
+
+
 def _prepare(filters, host, freqs):
-    """Fit to the host and, if it has no preamp, make the set self-limiting."""
+    """Fit to the host, quantize to the file format, and make it self-limiting.
+
+    Order matters. Quantization happens before the headroom check, so what gets
+    verified is what gets written -- rounding fc to 0.1 Hz and Q to 0.01 moves
+    the composite peak slightly, and a preset certified at exactly 0 dBFS can
+    land above it once written.
+    """
     capability = host.capability
     fitted, report = fit_to_host(filters, capability, freqs)
+    fitted = host.quantize(fitted)
     preamp = 0.0
 
     if peak_db(fitted, freqs) > 0:
         if capability.has_preamp:
-            preamp = -peak_db(fitted, freqs)
+            preamp = host.quantize_preamp(-peak_db(fitted, freqs))
         else:
-            fitted, residual = fold_preamp(fitted, freqs)
-            if residual > 0.01:
+            folded, residual = fold_preamp(fitted, freqs, ceiling_db=_QUANTIZE_MARGIN_DB)
+            fitted = host.quantize(folded)
+            if residual > 0.01 or peak_db(fitted, freqs) > 0:
                 report["notes"].append(
-                    f"still {residual:.2f} dB above 0 dBFS after folding the preamp "
-                    f"into a shelf; reduce the largest boost or accept the clipping risk"
+                    f"still {max(residual, peak_db(fitted, freqs)):.2f} dB above 0 dBFS "
+                    f"after folding the preamp into a shelf; reduce the largest boost "
+                    f"or accept the clipping risk"
                 )
     return fitted, preamp, report
 
@@ -94,6 +108,7 @@ def overlay_preset(intent_filters, host, name, freqs=None):
             converted.append(f)
 
     fitted, report = fit_to_host(converted, host.capability, freqs)
+    fitted = host.quantize(fitted)
     if not is_cut_only(fitted):
         raise ValueError(f"overlay {name!r} is not cut-only after fitting")
 
