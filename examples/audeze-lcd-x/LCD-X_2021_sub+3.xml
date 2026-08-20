@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset>
+  <Info Name="LCD-X 2021 sub+3" Position="1"/>
+  <Parameters>
+    <PARAM id="Band 1 Filter Bypass" value="0.0"/>
+    <PARAM id="Band 1 Filter Frequency" value="120.8"/>
+    <PARAM id="Band 1 Filter Gain" value="0.446684"/>
+    <PARAM id="Band 1 Filter Quality" value="0.53"/>
+    <PARAM id="Band 1 Filter Type" value="3.0"/>
+    <PARAM id="Band 1 Filter Visible" value="1.0"/>
+    <PARAM id="Band 2 Filter Bypass" value="0.0"/>
+    <PARAM id="Band 2 Filter Frequency" value="765.4"/>
+    <PARAM id="Band 2 Filter Gain" value="0.860994"/>
+    <PARAM id="Band 2 Filter Quality" value="1.95"/>
+    <PARAM id="Band 2 Filter Type" value="2.0"/>
+    <PARAM id="Band 2 Filter Visible" value="1.0"/>
+    <PARAM id="Band 3 Filter Bypass" value="0.0"/>
+    <PARAM id="Band 3 Filter Frequency" value="3763.0"/>
+    <PARAM id="Band 3 Filter Gain" value="2.162719"/>
+    <PARAM id="Band 3 Filter Quality" value="1.86"/>
+    <PARAM id="Band 3 Filter Type" value="2.0"/>
+    <PARAM id="Band 3 Filter Visible" value="1.0"/>
+    <PARAM id="Band 4 Filter Bypass" value="0.0"/>
+    <PARAM id="Band 4 Filter Frequency" value="102.9"/>
+    <PARAM id="Band 4 Filter Gain" value="0.676083"/>
+    <PARAM id="Band 4 Filter Quality" value="0.22"/>
+    <PARAM id="Band 4 Filter Type" value="2.0"/>
+    <PARAM id="Band 4 Filter Visible" value="1.0"/>
+    <PARAM id="Band 5 Filter Bypass" value="0.0"/>
+    <PARAM id="Band 5 Filter Frequency" value="8941.8"/>
+    <PARAM id="Band 5 Filter Gain" value="1.258908"/>
+    <PARAM id="Band 5 Filter Quality" value="2.86"/>
+    <PARAM id="Band 5 Filter Type" value="2.0"/>
+    <PARAM id="Band 5 Filter Visible" value="1.0"/>
+    <PARAM id="Band 6 Filter Bypass" value="0.0"/>
+    <PARAM id="Band 6 Filter Frequency" value="9999.8"/>
+    <PARAM id="Band 6 Filter Gain" value="0.638416"/>
+    <PARAM id="Band 6 Filter Quality" value="0.70"/>
+    <PARAM id="Band 6 Filter Type" value="3.0"/>
+    <PARAM id="Band 6 Filter Visible" value="1.0"/>
+    <PARAM id="Band 7 Filter Bypass" value="0.0"/>
+    <PARAM id="Band 7 Filter Frequency" value="1919.6"/>
+    <PARAM id="Band 7 Filter Gain" value="1.333821"/>
+    <PARAM id="Band 7 Filter Quality" value="3.13"/>
+    <PARAM id="Band 7 Filter Type" value="2.0"/>
+    <PARAM id="Band 7 Filter Visible" value="1.0"/>
+    <PARAM id="Band 8 Filter Bypass" value="0.0"/>
+    <PARAM id="Band 8 Filter Frequency" value="69.0"/>
+    <PARAM id="Band 8 Filter Gain" value="0.707946"/>
+    <PARAM id="Band 8 Filter Quality" value="0.80"/>
+    <PARAM id="Band 8 Filter Type" value="3.0"/>
+    <PARAM id="Band 8 Filter Visible" value="1.0"/>
+  </Parameters>
+</Preset>

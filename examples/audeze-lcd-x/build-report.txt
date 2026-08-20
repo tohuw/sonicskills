@@ -1,0 +1,26 @@
+[OK] LCD-X 2021 -> Elgato EQ
+  bands 8, composite peak -0.00 dBFS
+  fit vs reference: max 0.58 dB, rms 0.26 dB
+  warning: Gain encoding (linear, not dB) is INFERRED from file contents, not documented. Confirm once per machine by loading a generated preset and checking that the plugin displays the dB values the build report lists.
+  warning: Gain and Q ranges are not documented; values outside them may be silently clamped by the plugin. If the UI shows a different Q than the file, refit within the real range.
+  warning: No preamp control. Presets must be self-limiting (composite peak <= 0 dBFS).
+  -> examples/audeze-lcd-x\LCD-X_2021.xml
+
+[OK] LCD-X 2021 sub+3 -> Elgato EQ
+  bands 8, composite peak -1.14 dBFS
+  fit vs reference: max 0.65 dB, rms 0.32 dB
+  warning: Gain encoding (linear, not dB) is INFERRED from file contents, not documented. Confirm once per machine by loading a generated preset and checking that the plugin displays the dB values the build report lists.
+  warning: Gain and Q ranges are not documented; values outside them may be silently clamped by the plugin. If the UI shows a different Q than the file, refit within the real range.
+  warning: No preamp control. Presets must be self-limiting (composite peak <= 0 dBFS).
+  -> examples/audeze-lcd-x\LCD-X_2021_sub+3.xml
+
+[OK] LCD-X 2021 warmth+2 -> Elgato EQ
+  bands 8, composite peak -0.88 dBFS
+  fit vs reference: max 0.65 dB, rms 0.35 dB
+  warning: Gain encoding (linear, not dB) is INFERRED from file contents, not documented. Confirm once per machine by loading a generated preset and checking that the plugin displays the dB values the build report lists.
+  warning: Gain and Q ranges are not documented; values outside them may be silently clamped by the plugin. If the UI shows a different Q than the file, refit within the real range.
+  warning: No preamp control. Presets must be self-limiting (composite peak <= 0 dBFS).
+  -> examples/audeze-lcd-x\LCD-X_2021_warmth+2.xml
+
+correction: oratory1990 / harman-over-ear-2018
+origin:     https://raw.githubusercontent.com/jaakkopasanen/AutoEq/master/results/oratory1990/over-ear/Audeze%20LCD-X%20%282021%29/Audeze%20LCD-X%20%282021%29%20ParametricEQ.txt

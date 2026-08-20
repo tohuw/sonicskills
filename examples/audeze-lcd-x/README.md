@@ -1,0 +1,57 @@
+# Audeze LCD-X (2021) for Elgato EQ
+
+The worked example the factory was built from. Three self-contained presets for
+Wave Link's Elgato EQ: the correction alone, plus two voicings.
+
+## Rebuild
+
+```bash
+python ../../skills/eq-factory/scripts/eqfactory.py build \
+    --headphone "Audeze LCD-X (2021)" \
+    --host elgato-eq \
+    --intents sub+3,warmth+2 \
+    --mode hotswap \
+    --name "LCD-X 2021" \
+    --out .
+```
+
+`build-report.txt` is that command's output, kept so the numbers are auditable
+without rerunning it.
+
+## What the numbers say
+
+| Preset | Bands | Composite peak | Fit error (max / RMS) |
+|---|---|---|---|
+| `LCD-X_2021.xml` | 8 | -0.00 dBFS | 0.58 / 0.26 dB |
+| `LCD-X_2021_sub+3.xml` | 8 | -1.14 dBFS | 0.65 / 0.32 dB |
+| `LCD-X_2021_warmth+2.xml` | 8 | -0.88 dBFS | 0.65 / 0.35 dB |
+
+Composite peak at or below 0 dBFS means the preset cannot clip the output, which
+matters because the underlying correction wants a 6 dB bass shelf and the Elgato
+EQ has no preamp control. Fit error is against the full 10-filter published
+correction, measured across 800 log-spaced points.
+
+## Why the bass shelf reads as a treble cut
+
+Band 1 is a *high shelf* at around 105 Hz with negative gain, not the low shelf
+boost the published correction lists. Those are the same curve offset by a
+constant, so the tonal balance is identical -- but written this way the composite
+peaks at 0 dBFS instead of +6.6, and no preamp is needed. It costs loudness, not
+tone. Turn the volume up.
+
+## Installing
+
+Copy the `.xml` files to:
+
+- Windows: `%USERPROFILE%\Documents\VST3 Presets\Elgato\EQ\`
+- macOS: `~/Library/Audio/Presets/Elgato/Elgato EQ/`
+
+Then add Elgato EQ to the Wave Link *input* channel your music player is routed
+to -- not the microphone channel -- and load the preset.
+
+## First thing to check
+
+The Elgato preset format is undocumented and the gain encoding is inferred, not
+read from a spec. Open the base preset and confirm the plugin displays roughly
+**+6.7 dB** for the 3763 Hz band. If it shows something else, the encoding
+assumption is wrong; open an issue with what it displays.

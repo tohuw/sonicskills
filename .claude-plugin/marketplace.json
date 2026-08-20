@@ -1,0 +1,15 @@
+{
+  "name": "sonicskills",
+  "owner": {
+    "name": "tohuw",
+    "url": "https://github.com/tohuw"
+  },
+  "plugins": [
+    {
+      "name": "sonicskills",
+      "source": "./",
+      "description": "Build measured, verified EQ presets for listening, targeted at the EQ application you actually have."
+    }
+  ],
+  "description": "Skills for making things sound good on purpose: measured, verified audio presets."
+}
