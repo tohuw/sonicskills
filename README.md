@@ -24,9 +24,9 @@ Ask for what you want -- "build me an EQ preset for my HD 660S in Equalizer APO"
 "I want a bit more sub-bass without it clipping", "add support for SoundSource".
 The skill loads itself.
 
-The tooling is also a plain CLI with no dependencies beyond Python itself
-(developed and tested on 3.14; nothing newer than 3.9 syntax is used, but older
-versions are untested):
+The tooling is also a plain CLI with no dependencies beyond Python itself.
+Tested on **3.9.13 and 3.14** -- full suite green on both, and both produce
+byte-identical preset files from the same inputs:
 
 ```bash
 cd skills/eq-factory/scripts

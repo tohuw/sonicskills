@@ -2,6 +2,7 @@
 name: eq-factory
 description: Build measured, verified EQ presets for listening on a specific pair of headphones or IEMs, in whatever EQ the user actually has - Elgato EQ in Wave Link, Equalizer APO, Peace, or any parametric EQ that takes a filter list. Use when someone asks for an EQ preset, an EQ profile, headphone correction, a "make my headphones sound better" setup, wants more bass or air or warmth without wrecking the tuning, asks how to fit a published AutoEq/oratory1990/Harman correction into an EQ with too few bands, hits clipping or distortion after applying an EQ, or wants a family of switchable voicings for different listening moods. Also use when adding support for a new EQ application or plugin.
 license: MIT
+compatibility: Requires Python 3.9 or newer. No third-party packages. Verified on CPython 3.9.13 and 3.14.
 ---
 
 # EQ factory
