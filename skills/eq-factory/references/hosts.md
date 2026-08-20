@@ -37,9 +37,14 @@ from a Stream Deck, which is what makes it fast.
 Elgato documents none of the format. What is in `elgato_eq.py` was derived by
 reading shipped presets and the SVG resource names inside the plugin binary, then
 confirmed against the plugin UI: a band written as `2.162719` displays as 6.7 dB,
-and 20*log10(2.162719) = 6.700. That is step 6 of the procedure below, and it is
-the reason the gain encoding is no longer carried as a caveat. The Q range is
-still undocumented, so that one remains.
+and 20*log10(2.162719) = 6.700. Q values of 0.38, 1.86 and 6.00 were read back
+intact from the same preset. That is step 6 of the procedure below, and it is why
+the gain encoding is no longer carried as a caveat.
+
+What remains unconfirmed is only the *edges* of the Q range. The declared bounds
+(0.1 to 10) are wider than anything tested, and the realistic case that would hit
+a clamp is a correction calling for a very wide bell -- the LCD-X correction wants
+Q 0.22 at 121 Hz, below anything yet read back.
 
 ## Adding a host
 
