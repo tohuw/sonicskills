@@ -1,7 +1,7 @@
 {
   "name": "sonicskills",
   "displayName": "Sonic Skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build measured, verified EQ presets for listening, targeted at the EQ application you actually have.",
   "author": {
     "name": "tohuw",

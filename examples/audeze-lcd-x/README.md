@@ -49,9 +49,10 @@ Copy the `.xml` files to:
 Then add Elgato EQ to the Wave Link *input* channel your music player is routed
 to -- not the microphone channel -- and load the preset.
 
-## First thing to check
+## Format confirmation
 
-The Elgato preset format is undocumented and the gain encoding is inferred, not
-read from a spec. Open the base preset and confirm the plugin displays roughly
-**+6.7 dB** for the 3763 Hz band. If it shows something else, the encoding
-assumption is wrong; open an issue with what it displays.
+The Elgato preset format is undocumented, so the gain encoding was derived from
+file contents rather than a spec, then checked against the plugin itself: the
+3763 Hz band, written as `2.162719`, displays as **6.7 dB**. 20*log10(2.162719)
+= 6.700, so gain is a linear amplitude ratio. Confirmed 2026-08-20 on Wave Link
+3.2.9.

@@ -35,9 +35,11 @@ what makes the overlay pattern practical, and individual effects can be toggled
 from a Stream Deck, which is what makes it fast.
 
 Elgato documents none of the format. What is in `elgato_eq.py` was derived by
-reading shipped presets and the SVG resource names inside the plugin binary. The
-gain encoding in particular is **inferred**, which is why it is listed as a
-caveat that surfaces on every build.
+reading shipped presets and the SVG resource names inside the plugin binary, then
+confirmed against the plugin UI: a band written as `2.162719` displays as 6.7 dB,
+and 20*log10(2.162719) = 6.700. That is step 6 of the procedure below, and it is
+the reason the gain encoding is no longer carried as a caveat. The Q range is
+still undocumented, so that one remains.
 
 ## Adding a host
 

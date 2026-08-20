@@ -10,8 +10,9 @@ Format notes, since Elgato documents none of this:
   (type 4).
 * `Filter Gain` is a LINEAR amplitude ratio, not decibels. Unity is 1.0, which
   is what unused bands and the pass filters carry. dB = 20*log10(value).
-  This was inferred from the file contents, not from documentation -- see
-  CAVEATS below.
+  Inferred from file contents, then CONFIRMED against the plugin UI on
+  2026-08-20: a band written as 2.162719 displays as 6.7 dB, and 20*log10 of
+  that value is 6.700. The plugin also renders its graph on a +/-12 dB axis.
 * `Filter Visible` controls whether the band shows a handle in the UI. Unused
   bands are written neutral and hidden.
 * No preamp, no output gain. Use headroom.fold_preamp before emitting.
@@ -51,9 +52,8 @@ CAPABILITY = Capability(
     bands=BANDS,
     kinds=(HIGHPASS, LOWSHELF, PEAK, HIGHSHELF, LOWPASS),
     gain_encoding="linear",
-    # Range is not documented. These bounds are conservative and cover every
-    # value observed in shipped and community presets; widen only after
-    # confirming against the plugin UI.
+    # The plugin's graph is drawn with a +/-12 dB vertical axis, so treat that as
+    # the usable gain range. Q bounds remain undocumented and conservative.
     gain_range_db=(-12.0, 12.0),
     q_range=(0.1, 10.0),
     freq_range_hz=(20.0, 20000.0),
@@ -64,12 +64,10 @@ CAPABILITY = Capability(
     },
     verified=True,
     caveats=(
-        "Gain encoding (linear, not dB) is INFERRED from file contents, not "
-        "documented. Confirm once per machine by loading a generated preset and "
-        "checking that the plugin displays the dB values the build report lists.",
-        "Gain and Q ranges are not documented; values outside them may be "
-        "silently clamped by the plugin. If the UI shows a different Q than the "
-        "file, refit within the real range.",
+        "Q range is not documented. Values observed intact in the UI: 0.53 to "
+        "1.95. Extremes below ~0.4 or above ~5 have not been confirmed and may "
+        "be silently clamped; if the UI shows a different Q than the file, refit "
+        "within the real range.",
         "No preamp control. Presets must be self-limiting (composite peak <= 0 dBFS).",
     ),
     notes=(

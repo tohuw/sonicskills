@@ -68,7 +68,7 @@ choose.
 | Host | Bands | Preamp | Notes |
 |---|---|---|---|
 | `generic-peq` | unlimited | yes | AutoEq text. Equalizer APO, Peace, Poweramp, Wavelet, most PEQs. Also the interchange format. |
-| `elgato-eq` | 8 | no | Elgato EQ in Wave Link. Format reverse-engineered; gain encoding inferred, see caveats. |
+| `elgato-eq` | 8 | no | Elgato EQ in Wave Link. Format reverse-engineered, then confirmed against the plugin UI. |
 
 Adding one is a capability declaration plus `dumps`/`loads`. See
 `skills/eq-factory/references/hosts.md` for the procedure, including how to work
